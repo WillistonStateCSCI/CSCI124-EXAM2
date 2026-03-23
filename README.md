@@ -92,16 +92,6 @@ Sumit S. Arora
 Rhonda Saleh
 ```
 
-### Q2 Test 4 - Bad Filepath
-**Compile Code:** g++ Question2/Q2.cpp -o Q2  
-**Run Code:** ./Q2 "Question2/Q2T5Data.txt"  
-**Input:**  
-*none*  
-**Output:**  
-```
-Input file does not exist. Program terminates.
-```
-
 ## Q3 Instructions - One Dimensional Array Generator  
 Write a C++ program that declares an array `alpha` of an even number of components of type `double`. Initialize the array so that the first half of the components in the array are equal to the square of the index variable (the position that element will occupy), and the last half of the components in the array are equal to three times the index variable. A main method and a print method are provided to print 10 elements per line.  
 
