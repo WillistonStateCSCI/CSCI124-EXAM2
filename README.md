@@ -1,5 +1,5 @@
-# CSCI124-EXAM2-DB
-GitHub Question Database for Exam 2
+# CSCI124-EXAM2
+GitHub Questions for Exam 2
 ## Q1 Instructions - Reverse Digits  
 Write a function, `reverseDigit`, that takes an integer as a parameter and returns the number with its digits reversed.   
 For example:  
@@ -140,7 +140,7 @@ Enter the array size: 10
 
 ## Q4 Test 3 - Increase to 100 Elements  
 **Input:**  
-50  
+100   
 **Output:**  
 ```
 Enter the array size: 100
@@ -167,7 +167,7 @@ Enter the array size: 5
 
 ## Q4 Instructions - revisiting clockType  
 In Chapter 10, the `class clockType` was designed to implement the time of day in a program. Certain applications, in addition to hours, minutes, and seconds, might require you to store the time zone. Derive the `class extClockType` from the `class clockType` by adding a member variable to store the time zone called `timeZone`. Add the necessary member functions and constructors to make the class functional. Also, write the definitions of the member functions and the constructors. A program, `Q4.cpp` has been provided to test your class. Do not make any changes to `clockType.h` or `clockTypeImp.cpp`.  All of your work should take place in `extClockType.h` and `extClockTypeImp.cpp`.  
-**Note:**  There is only one auto-grader test for this problem, but it is still worth the same as the others. Your instructor will manually check both `extClockType.h` and `extClockTypeImp.cpp` after you submit your exam.  
+**Note:**  There is only one auto-grader test for this problem, but it is still worth the same as the others. Your instruction will manually check both `extClockType.h` and `extClockTypeImp.cpp` after you submit your exam.  
 
 ### Q4 Test - Printing with Time Zones  
 **Compile Command:**  g++ Question4/*.cpp -o Q4Test  
@@ -180,4 +180,3 @@ Time 1: 05:10:34 CST
 Time 2: 12:45:59 PST
 After incrementing time2 by one second, Time 2: 12:46:00 PST
 ```
-
