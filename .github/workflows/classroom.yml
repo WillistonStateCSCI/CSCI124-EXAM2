@@ -1,0 +1,72 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Q1 Test 1
+      id: q1-test-1
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Q1 Test 1
+        setup-command: g++ Question1/Q1.cpp -o Q1
+        command: "./Q1"
+        input: '12345'
+        expected-output: 12345 with digits reversed = 54321
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: Q1 Test 2
+      id: q1-test-2
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Q1 Test 2
+        setup-command: g++ Question1/Q1.cpp -o Q1
+        command: "./Q1"
+        input: '8007'
+        expected-output: 8007 with digits reversed = 7008
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: Q1 Test 3
+      id: q1-test-3
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Q1 Test 3
+        setup-command: g++ Question1/Q1.cpp -o Q1
+        command: "./Q1"
+        input: '5600'
+        expected-output: 5600 with digits reversed = 65
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: Q1 Test 4
+      id: q1-test-4
+      uses: classroom-resources/autograding-io-grader@v1
+      with:
+        test-name: Q1 Test 4
+        setup-command: g++ Question1/Q1.cpp -o Q1
+        command: "./Q1"
+        input: "-532"
+        expected-output: "-532 with digits reversed = -235"
+        comparison-method: contains
+        timeout: 10
+        max-score: 2
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        Q1-TEST-1_RESULTS: "${{steps.q1-test-1.outputs.result}}"
+        Q1-TEST-2_RESULTS: "${{steps.q1-test-2.outputs.result}}"
+        Q1-TEST-3_RESULTS: "${{steps.q1-test-3.outputs.result}}"
+        Q1-TEST-4_RESULTS: "${{steps.q1-test-4.outputs.result}}"
+      with:
+        runners: q1-test-1,q1-test-2,q1-test-3,q1-test-4
